@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveElite | Premium Carsharing</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" />
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <div class="logo">Drive<span>Elite</span></div>
+            <div class="header-right">
+                <div id="user-status">Locating you...</div>
+                <button id="profile-btn" class="hidden">Profile</button>
+                <button id="logout-btn" class="hidden">Logout</button>
+            </div>
+        </header>
+
+        <div id="map"></div>
+
+        <!-- Car Details Sidebar/Popup -->
+        <div id="car-panel" class="hidden">
+            <button class="close-btn">&times;</button>
+            <div class="panel-content">
+                <h2 id="car-title">Car Brand</h2>
+                <div class="specs">
+                    <span id="car-model">Model X</span>
+                </div>
+                <hr>
+                <div class="pricing">
+                    <div class="price-item">
+                        <label>Day</label>
+                        <span id="price-day">$0</span>
+                    </div>
+                    <div class="price-item">
+                        <label>Week</label>
+                        <span id="price-week">$0</span>
+                    </div>
+                    <div class="price-item">
+                        <label>Month</label>
+                        <span id="price-month">$0</span>
+                    </div>
+                </div>
+                
+                <div class="duration-selector">
+                    <label data-i18n="select_duration">Duration</label>
+                    <div class="duration-controls">
+                        <input type="number" id="booking-duration" value="1" min="1" max="30">
+                        <select id="booking-unit">
+                            <option value="day" data-i18n="days">Days</option>
+                            <option value="month" data-i18n="months">Months</option>
+                        </select>
+                    </div>
+                </div>
+                <button id="book-btn" class="primary-btn">Book Now</button>
+            </div>
+        </div>
+
+        <!-- Profile Panel -->
+        <div id="profile-panel" class="hidden">
+            <button class="close-btn">&times;</button>
+            <div class="panel-content">
+                <h2 data-i18n="profile_title">User Profile</h2>
+                <p id="profile-username" class="subtitle">@username</p>
+                <hr>
+                <div class="setting-group">
+                    <label data-i18n="language">Language</label>
+                    <div class="toggle-group">
+                        <button id="lang-en">EN</button>
+                        <button id="lang-ru" class="active">RU</button>
+                    </div>
+                </div>
+                <div class="setting-group">
+                    <label data-i18n="theme">Theme</label>
+                    <div class="toggle-group">
+                        <button id="theme-dark" class="active">Dark</button>
+                        <button id="theme-light">Light</button>
+                    </div>
+                </div>
+                <hr>
+                <div class="password-change">
+                    <h3 data-i18n="change_password">Change Password</h3>
+                    <div class="input-group">
+                        <input type="password" id="old-pass" placeholder="Old Password">
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="new-pass" placeholder="New Password">
+                    </div>
+                    <button id="save-pass-btn" class="secondary-btn" data-i18n="save_changes">Save Changes</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status Window -->
+        <div id="status-window" class="hidden">
+            <h3 data-i18n="active_bookings">Active Bookings</h3>
+            <div id="bookings-list">
+                <!-- Bookings will be injected here -->
+            </div>
+        </div>
+
+        <div id="notification" class="hidden"></div>
+
+        <!-- Auth Overlay -->
+        <div id="auth-overlay">
+            <div class="auth-card">
+                <div class="auth-tabs">
+                    <button id="tab-login" class="active">Login</button>
+                    <button id="tab-register">Register</button>
+                </div>
+                <form id="auth-form">
+                    <h2 id="auth-title">Welcome Back</h2>
+                    <div class="input-group">
+                        <input type="text" id="username" placeholder="Username" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" id="auth-submit" class="primary-btn">Sign In</button>
+                    <p id="auth-error" class="error hidden"></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
